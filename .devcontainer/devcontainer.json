@@ -1,0 +1,39 @@
+{
+  "name": "C IPC Message Queue Development",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-22.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools-extension-pack",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.makefile-tools",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "C_Cpp.default.cStandard": "c99",
+        "C_Cpp.default.cppStandard": "c++17",
+        "C_Cpp.default.compilerPath": "/usr/bin/gcc"
+      }
+    }
+  },
+
+  "postCreateCommand": "apt-get update && apt-get install -y build-essential gdb valgrind strace iputils-ping",
+
+  "forwardPorts": [],
+
+  "mounts": ["source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"],
+
+  "workspaceFolder": "/workspace",
+
+  "remoteUser": "vscode"
+}
